@@ -23,7 +23,7 @@ Skrip membuat basis data `bank_sampah`, lalu menjalankan file berikut secara ber
 | `proyek/sql/uji_kinerja.sql` | Perbandingan EXPLAIN; jalankan pada basis data terpisah |
 | `proyek/mongodb/` | Skrip CRUD dan aggregation beserta hasilnya |
 | `proyek/backup/` | Dump, skrip backup, dan uji restore |
-| `proyek/alat/` | Pembuat data uji dan pengujian otomatis (Python, psycopg) |
+| `proyek/alat/` | Pembuat data uji, pengujian otomatis (Python, psycopg), dan `uji_lampiran.ps1` untuk mengulang pengujian Lampiran B.4 sampai B.7 |
 
 ## MongoDB
 
