@@ -1,0 +1,197 @@
+{
+ "uji": [
+  {
+   "kode": "U01",
+   "objek": "FK nasabah pada setoran",
+   "harap": "Ditolak",
+   "aktual": "23503: insert or update on table \"setoran\" violates foreign key constraint \"setoran_id_nasabah_fkey\"",
+   "lulus": true
+  },
+  {
+   "kode": "U02",
+   "objek": "UNIQUE satu rekening per nasabah",
+   "harap": "Ditolak",
+   "aktual": "23505: duplicate key value violates unique constraint \"rekening_tabungan_id_nasabah_key\"",
+   "lulus": true
+  },
+  {
+   "kode": "U03",
+   "objek": "CHECK berat 0 kg",
+   "harap": "Ditolak",
+   "aktual": "23514: new row for relation \"detail_setoran\" violates check constraint \"detail_setoran_berat_kg_check\"",
+   "lulus": true
+  },
+  {
+   "kode": "U04",
+   "objek": "Harga sesuai tanggal setoran",
+   "harap": "3500.00 walaupun diisi 1",
+   "aktual": "3500.00",
+   "lulus": true
+  },
+  {
+   "kode": "U05",
+   "objek": "Trigger saldo dan stok (INSERT)",
+   "harap": "Saldo +7000, stok +2",
+   "aktual": "(Decimal('7000.00'), Decimal('2.00'))",
+   "lulus": true
+  },
+  {
+   "kode": "U06",
+   "objek": "Trigger saat koreksi berat (UPDATE)",
+   "harap": "Saldo +10500, stok +3",
+   "aktual": "(Decimal('10500.00'), Decimal('3.00'))",
+   "lulus": true
+  },
+  {
+   "kode": "U07",
+   "objek": "Trigger saat penghapusan (DELETE)",
+   "harap": "Kembali ke nilai awal",
+   "aktual": "(Decimal('0.00'), Decimal('0.00'))",
+   "lulus": true
+  },
+  {
+   "kode": "U08",
+   "objek": "Penjualan melebihi stok",
+   "harap": "Ditolak",
+   "aktual": "P0001: Stok jenis 1 tidak mencukupi untuk penjualan 99999.00 kg",
+   "lulus": true
+  },
+  {
+   "kode": "U09",
+   "objek": "Trigger audit harga",
+   "harap": "UPDATE, 500 menjadi 600",
+   "aktual": "('UPDATE', Decimal('500.00'), Decimal('600.00'))",
+   "lulus": true
+  },
+  {
+   "kode": "U10",
+   "objek": "sp_daftar_nasabah",
+   "harap": "Rekening baru, saldo 0",
+   "aktual": "('BS-0021', Decimal('0.00'))",
+   "lulus": true
+  },
+  {
+   "kode": "U11",
+   "objek": "Penarikan menyisakan Rp4.999",
+   "harap": "Ditolak",
+   "aktual": "P0001: Saldo tidak cukup: saldo 290545.00, saldo minimal 5000",
+   "lulus": true
+  },
+  {
+   "kode": "U12",
+   "objek": "Penarikan menyisakan tepat Rp5.000",
+   "harap": "Diterima, saldo 5000",
+   "aktual": "5000.00",
+   "lulus": true
+  },
+  {
+   "kode": "U13",
+   "objek": "Jumlah penarikan negatif",
+   "harap": "Ditolak",
+   "aktual": "P0001: Jumlah penarikan harus lebih dari 0",
+   "lulus": true
+  },
+  {
+   "kode": "U14",
+   "objek": "Penarikan oleh petugas timbang",
+   "harap": "Ditolak",
+   "aktual": "P0001: Petugas 4 tidak berwenang memproses penarikan",
+   "lulus": true
+  },
+  {
+   "kode": "U15",
+   "objek": "Petugas memanggil procedure penarikan",
+   "harap": "Ditolak",
+   "aktual": "42501: permission denied for procedure sp_penarikan_saldo",
+   "lulus": true
+  },
+  {
+   "kode": "U16",
+   "objek": "Petugas mengubah harga pada detail setoran",
+   "harap": "Ditolak",
+   "aktual": "42501: permission denied for table detail_setoran",
+   "lulus": true
+  },
+  {
+   "kode": "U17",
+   "objek": "Petugas mencatat setoran",
+   "harap": "Diterima, saldo +2600",
+   "aktual": "2600.00",
+   "lulus": true
+  },
+  {
+   "kode": "U18",
+   "objek": "Bendahara menulis langsung ke penarikan",
+   "harap": "Ditolak",
+   "aktual": "42501: permission denied for table penarikan",
+   "lulus": true
+  },
+  {
+   "kode": "U19",
+   "objek": "Bendahara memproses penarikan",
+   "harap": "Diterima, saldo -10000",
+   "aktual": "-10000.00",
+   "lulus": true
+  },
+  {
+   "kode": "U20",
+   "objek": "Nasabah membaca tabel rekening",
+   "harap": "Ditolak",
+   "aktual": "42501: permission denied for table rekening_tabungan",
+   "lulus": true
+  },
+  {
+   "kode": "U21",
+   "objek": "Nasabah membaca view miliknya",
+   "harap": "Hanya BS-0001",
+   "aktual": "[('BS-0001',)]",
+   "lulus": true
+  },
+  {
+   "kode": "U22",
+   "objek": "Admin menghapus log audit",
+   "harap": "Ditolak",
+   "aktual": "42501: permission denied for table log_harga",
+   "lulus": true
+  },
+  {
+   "kode": "U23",
+   "objek": "Lost update tanpa penguncian",
+   "harap": "Anomali muncul: hanya -30000",
+   "aktual": "-30000.00",
+   "lulus": true
+  },
+  {
+   "kode": "U24",
+   "objek": "Penarikan bersamaan dengan FOR UPDATE",
+   "harap": "Sesi B menunggu, total -80000",
+   "aktual": "(True, Decimal('-80000.00'))",
+   "lulus": true
+  },
+  {
+   "kode": "U25",
+   "objek": "Deadlock dua sesi",
+   "harap": "Satu sesi dibatalkan 40P01, satu COMMIT",
+   "aktual": "{'A': '40P01: deadlock detected', 'B': 'COMMIT'}",
+   "lulus": true
+  },
+  {
+   "kode": "U26",
+   "objek": "Rekonsiliasi saldo setelah seluruh uji",
+   "harap": "0 rekening berselisih",
+   "aktual": "0",
+   "lulus": true
+  }
+ ],
+ "konkurensi": {
+  "t3_awal": "439135.00",
+  "t3_akhir": "409135.00",
+  "t4_awal": "439135.00",
+  "t4_akhir": "359135.00",
+  "t4_menunggu": true,
+  "t5": {
+   "A": "40P01: deadlock detected",
+   "B": "COMMIT"
+  }
+ }
+}

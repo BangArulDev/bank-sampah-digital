@@ -1,0 +1,102 @@
+{
+ "sebelum": {
+  "P1": {
+   "median_ms": 83.211,
+   "min": 76.875,
+   "maks": 86.409,
+   "blok": 1120
+  },
+  "P2": {
+   "median_ms": 80.152,
+   "min": 75.356,
+   "maks": 86.651,
+   "blok": 5117
+  },
+  "P3": {
+   "median_ms": 80.873,
+   "min": 74.541,
+   "maks": 98.485,
+   "blok": 1577
+  }
+ },
+ "sebelum_tanpa_paralel": {
+  "P1": {
+   "median_ms": 15.518,
+   "min": 14.921,
+   "maks": 17.587,
+   "blok": 1082
+  },
+  "P2": {
+   "median_ms": 25.136,
+   "min": 22.206,
+   "maks": 40.858,
+   "blok": 5117
+  },
+  "P3": {
+   "median_ms": 19.249,
+   "min": 17.552,
+   "maks": 20.172,
+   "blok": 1577
+  }
+ },
+ "sesudah": {
+  "P1": {
+   "median_ms": 0.126,
+   "min": 0.105,
+   "maks": 0.507,
+   "blok": 48
+  },
+  "P2": {
+   "median_ms": 89.613,
+   "min": 79.641,
+   "maks": 100.051,
+   "blok": 3723
+  },
+  "P3": {
+   "median_ms": 0.605,
+   "min": 0.541,
+   "maks": 0.637,
+   "blok": 589
+  }
+ },
+ "sesudah_tanpa_paralel": {
+  "P1": {
+   "median_ms": 0.105,
+   "min": 0.087,
+   "maks": 0.273,
+   "blok": 48
+  },
+  "P2": {
+   "median_ms": 5.832,
+   "min": 5.591,
+   "maks": 6.835,
+   "blok": 4622
+  },
+  "P3": {
+   "median_ms": 0.623,
+   "min": 0.502,
+   "maks": 1.235,
+   "blok": 589
+  }
+ },
+ "sesudah_rpc_1_1": {
+  "P1": {
+   "median_ms": 0.05,
+   "min": 0.047,
+   "maks": 0.061,
+   "blok": 48
+  },
+  "P2": {
+   "median_ms": 8.468,
+   "min": 6.734,
+   "maks": 10.669,
+   "blok": 4622
+  },
+  "P3": {
+   "median_ms": 0.617,
+   "min": 0.54,
+   "maks": 0.942,
+   "blok": 589
+  }
+ }
+}

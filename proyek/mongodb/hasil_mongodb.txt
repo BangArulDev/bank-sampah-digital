@@ -1,0 +1,51 @@
+
+=== CREATE ===
+{
+  log: 6,
+  kegiatan: 3
+}
+
+=== READ: penimbangan yang memiliki galat alat ===
+[
+  {
+    id_setoran: 69,
+    alat: 'TMB-02',
+    galat: {
+      kode: 'E02'
+    }
+  },
+  {
+    id_setoran: 71,
+    alat: 'TMB-02',
+    galat: {
+      kode: 'E02'
+    }
+  }
+]
+
+=== UPDATE: menambahkan umpan balik kegiatan ===
+{
+  cocok: 1,
+  diubah: 1
+}
+
+=== DELETE: menghapus satu log uji ===
+{
+  dihapus: 1
+}
+
+=== AGGREGATION: ringkasan tiap timbangan ===
+[
+  {
+    penimbangan: 2,
+    galat: 0,
+    alat: 'TMB-01',
+    total_kg: 6.7
+  },
+  {
+    penimbangan: 3,
+    galat: 2,
+    alat: 'TMB-02',
+    total_kg: 29.1
+  }
+]
